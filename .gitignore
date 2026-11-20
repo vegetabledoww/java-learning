@@ -1,0 +1,22 @@
+# Build output
+/out/
+*.class
+*.jar
+
+# Compiler/runtime junk
+*.log
+*.tmp
+hs_err_pid*.log
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Machine-specific IDEA files (any nested .idea)
+**/.idea/workspace.xml
+**/.idea/shelf/
+**/.idea/usage.statistics.xml
+**/.idea/httpRequests/
+**/.idea/dataSources/
+**/.idea/dataSources.local.xml

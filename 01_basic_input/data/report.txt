@@ -1,0 +1,5 @@
+distinct = 3
+frequencies:
+cpp = 2
+python = 1
+java = 3

@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ArrayBasics_02" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="ArrayBasics_02" />
+    <module name="01_basic_input" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

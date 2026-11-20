@@ -1,0 +1,7 @@
+# Machine-specific IDEA files (not shared)
+/shelf/
+/workspace.xml
+/usage.statistics.xml
+/httpRequests/
+/dataSources/
+/dataSources.local.xml
