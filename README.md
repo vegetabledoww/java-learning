@@ -11,6 +11,7 @@ Java 学习仓库。作者有 C++ 背景（见 [cpp-learning](https://github.com
 | `02_algorithm/` | 算法课程（13 课）+ LeetCode 实战练习 | [02_algorithm/README.md](02_algorithm/README.md) |
 | `03_design_problems/` | 10 个 C++ 设计题的忠实 Java 移植 | [03_design_problems/README.md](03_design_problems/README.md) |
 | `04_algorithm_problems/` | 27 个 C++ 算法题的忠实 Java 移植 + 4 个手敲练习 | [04_algorithm_problems/README.md](04_algorithm_problems/README.md) |
+| `05_exam/` | 考试真题与手敲解答 | [05_exam/README.md](05_exam/README.md) |
 
 ## 环境
 

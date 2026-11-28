@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/02_algorithm/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/03_design_problems/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/04_algorithm_problems" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/05_exam" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
