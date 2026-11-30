@@ -18,3 +18,5 @@
 |---|---|---|---|---|
 | 1 | 连续子序列中位数之和 | MedianSum | 枚举左端点，Collections.binarySearch 二分插入维护有序表，取下中位累加 | 1/1 |
 | 2 | 版本号排序 | VersionOrder | HashSet 正式版本 + HashMap 补丁计数，双关键字排序（补丁数降序、大版本号升序） | 6/6 |
+| 3 | CPRI 报文填充 | CpriFiller | 环形数组（取模回绕）+ used[] 与内容解耦 + 两轮循环保证失败无部分写入 | 24/24 |
+| 练 | CPRI 报文填充（手敲练习） | DoCpriFiller | 骨架含四个 TODO，用例同正式 24 条 | 0/24 待手敲 |

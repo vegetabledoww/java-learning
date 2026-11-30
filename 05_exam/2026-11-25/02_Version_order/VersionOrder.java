@@ -15,7 +15,9 @@ public class VersionOrder {
             }
             else if(v.startsWith("patch.") && parts.length==3)
             {
-                patchCount.merge(parts[1],1,Integer::sum);
+                int oldcount = patchCount.getOrDefault(parts[1], 0);
+                patchCount.put(parts[1],oldcount + 1);
+                //patchCount.merge(parts[1],1,Integer::sum);
             }
         }
         //只保留有正式版本的大版本号，集合转列表才能进行二元排序
