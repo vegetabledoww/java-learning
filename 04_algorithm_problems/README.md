@@ -81,7 +81,7 @@
 | 4 | MAC 地址统计 | MacAddressCounter | 5/5 |
 | 5 | 文本编辑器模拟 | TextEditor | 26/26 |
 
-合计 27 个正式题目自测全部通过（2026-11-25 全量验证：62 个 java 一次性编译通过，31 个 Main 逐个运行）。
+合计 27 个移植题目自测全部通过（2026-11-25 全量验证：62 个 java 一次性编译通过，31 个 Main 逐个运行）。
 
 ## 与 C++ 侧的目录合并
 
@@ -92,7 +92,7 @@
 | binary_search_greedy | binary_search + greedy_binary_search |
 | sliding_window | sliding_window（原样） |
 | bit_manipulation | bit_manipulation（原样） |
-| sorting_and_string | sorting + string_parsing + simulation |
+| sorting_and_string | sorting + string_parsing + simulation（text_editor） |
 
 ## 移植说明
 

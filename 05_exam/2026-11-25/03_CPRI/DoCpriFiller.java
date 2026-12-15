@@ -5,56 +5,57 @@ import java.util.*;
 
 public class DoCpriFiller {
     private final int rate;
-    private final int total;
-    private int totalCount; 
     private int [] cell;
-    private boolean [] used;
-
+    private boolean[] used;
+    private final  int Totalcount; 
+    private int TotalSum;
     public DoCpriFiller(int rate) {
-        totalCount = 0;
         this.rate = rate;
-        this.total = 15 * rate;
-        this.cell = new int[total];
-        this.used = new boolean[total];
+        this.Totalcount= 15 * rate;
+        this.TotalSum = 0;
+        this.used = new boolean[Totalcount];
+        this.cell = new int [Totalcount];
     }
 
     public boolean FillData(int startPos, String data) {
         int n = data.length() / 2;
-        for(int i = 0; i < n; i++){
-            if(used[(i + startPos) % total])//已经被占了，则不能覆盖，直接失败
+        for (int i = 0; i < n; i++) {
+            int idx = (startPos + i) % Totalcount;
+            if (used[idx]) {
                 return false;
+            }
         }
         for (int i = 0; i < n; i++) {
-            int idx = (startPos + i) % total;
             String ByteStr = data.substring(2 * i, 2 * i + 2);
-            int value = Integer.parseInt(ByteStr, 16);
+            int idx = (startPos + i) % Totalcount;
+            // String str = String.format("%02X", ByteStr);
+            // cell[idx] = Integer.getInteger(str);
+            cell[idx] = Integer.parseInt(ByteStr,16);//字符串-->数字
             used[idx] = true;
-            cell[idx] = value;
-            totalCount++;
+            TotalSum++;
         }
         return true;
     }
 
     public void EraseData(int startPos, int eraseLen) {
         for (int i = 0; i < eraseLen; i++) {
-            int idx = (startPos + i) % total;
-            if(used[idx])
-            {
+            int idx = (startPos + i) % Totalcount;   
+            if (used[idx]) {
                 cell[idx] = 0;
                 used[idx] = false;
-                totalCount--;
-            }  
+                TotalSum--;
+            }
         }
     }
 
     public String QueryData() {
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("%02X", totalCount));
-        for (int row = 0; row < rate - 1; row++) {
+        sb.append(String.format("%02X", TotalSum));
+        for (int i = 0; i < rate - 1; i++) {
             sb.append("00");
         }
-        for (int i = 0; i < total; i++) {
-            sb.append(String.format("%02X", cell[i]));
+        for (int i = 0; i < Totalcount; i++) {
+            sb.append(String.format("%02X",cell[i]));
         }
         return sb.toString();
     }
