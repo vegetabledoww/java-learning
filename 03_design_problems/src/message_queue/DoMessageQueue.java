@@ -18,11 +18,17 @@ public class DoMessageQueue {
         int priority;
         int seq;//发布序号：构造时从全局计数器领取编号
     }
-    //按照priority进行降序排流（大顶堆）、同级按seq的升序（先发布的先出）
-    Queue<messagebody> maxHeap = new PriorityQueue<>(
-            (a, b) -> a.priority != b.priority
-                    ? b.priority - a.priority//按优先级值的大小排序，值降序排
-                    : a.seq - b.seq);//升序
+    // 堆的出队规则：优先级高的先出；优先级相同时，先发布的先出。
+    // 注意 PriorityQueue 是小顶堆：比较器认为谁"小"谁先出，
+    // 所以想让优先级大的先出，要反着减（b.priority - a.priority）。
+    Queue<messagebody> maxHeap = new PriorityQueue<>((a, b) -> {
+        // 第一关键字：优先级，值大的先出（反着减 = 降序）
+        if (a.priority != b.priority) {
+            return b.priority - a.priority;
+        }
+        // 第二关键字：发布序号，小的先出（正着减 = 升序，先发布的排前面）
+        return a.seq - b.seq;
+    });
     private int nextSeq = 1;//全局发布序号，成功的 publish 才领号
 
     public DoMessageQueue(int capacity) {
@@ -30,7 +36,7 @@ public class DoMessageQueue {
     }
 
     public boolean subscribe(String topic) {
-        if (sub.containsKey(topic)) {//订阅过
+        if (sub.containsKey(topic)) {            //订阅过
             return false;
         }
         sub.put(topic, true);
